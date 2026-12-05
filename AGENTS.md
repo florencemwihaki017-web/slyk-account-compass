@@ -39,3 +39,5 @@ use the editor.
 
 - Manual approval is retired in UI and database RPCs; preserve historical records without querying them for workspace access or trading authorization.
 - Keep the shared semantic stylesheet authoritative for the application-wide visual language so every existing screen inherits the redesign.
+
+- Use MetaApi as the external MT5 provisioning and execution provider; keep provider credentials server-side and enforce user-owned account mapping before every provider action.

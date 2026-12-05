@@ -20,7 +20,8 @@
 - [x] Verify existing Start/Stop controls, tests and authenticated workflows.
 
 ## Real MT5 integration request
-- [ ] Select and configure remote MT5 hosting; blocked on whether an existing Windows VPS or hosted MT5 service is available.
+- [x] Select remote MT5 hosting: MetaApi approved by the user.
+- [ ] Connect MetaApi securely; blocked on provider account and access token.
 - [ ] Implement encrypted per-user MT5 login, connect/disconnect/reconnect and confirmed account synchronization against the selected service.
 - [ ] Implement broker-confirmed order placement, modification, closing and duplicate prevention while preserving Start/Stop and account isolation.
 - [ ] Verify a complete actual MT5 demo trade lifecycle; blocked on remote infrastructure and securely supplied demo credentials.
