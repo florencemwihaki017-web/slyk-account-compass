@@ -9,8 +9,8 @@ def rejection(decision: Decision, permission: Permission, market: Market, volume
         return "WAIT is not executable"
     if permission.emergency_stop:
         return "Emergency stop"
-    if not all((permission.approved, permission.authorized, permission.active, permission.connected)):
-        return "Approval, authorization, active bot and connected account required"
+    if not all((permission.authorized, permission.active, permission.connected)):
+        return "Authorization, active bot and connected account required"
     if permission.mode not in ("demo", "simulation", "live") or (permission.mode == "live" and not permission.live_enabled):
         return "Trading mode not authorized"
     if not market.symbol.startswith("XAUUSD"):

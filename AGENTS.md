@@ -36,3 +36,6 @@ use the editor.
 - Keep remote Python risk/analysis contracts and MT5 observer source under services, separate from the web runtime; MT5 requires an independently hosted terminal and is not a web server capability.
 - Refuse execution until secure account provisioning and remote gateway confirmation exist; an observer or simulation is never a live execution adapter.
 - Full platform settings and strategy configurations are owner-only; user workspaces read four non-secret safety fields through an authenticated projection, and market observations are visible only through the user's own decision references, to prevent shared-data exposure.
+
+- Manual approval is retired in UI and database RPCs; preserve historical records without querying them for workspace access or trading authorization.
+- Keep the shared semantic stylesheet authoritative for the application-wide visual language so every existing screen inherits the redesign.

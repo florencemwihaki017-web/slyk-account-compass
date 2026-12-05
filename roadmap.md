@@ -3,7 +3,7 @@
 - [x] Selected security fixes: owner-only settings and strategies, decision-owned market observations; authenticated access tests passed and all three findings resolved.
 
 - [x] Phase 1 foundation: responsive website, authentication, account workspace and protected owner area.
-- [x] Phase 2 foundation: isolated database, approval actions, saved account settings, monetary targets and in-app notifications.
+- [x] Phase 2 foundation: isolated database, saved account settings, monetary targets and in-app notifications.
 - [ ] Phase 2 remaining: target detection, fanout, preference controls and percentage targets; blocked for live verification by absent MT5 data integration.
 - [x] Phase 3 foundation: validated decision contracts, deterministic risk module and simulated adapter tests.
 - [ ] Phase 3 remaining: genuine model inference and deployed orchestration; requires verified market feed and remote service configuration.
@@ -13,3 +13,8 @@
 - [ ] Phase 6 remaining: full security review, RLS penetration tests and failure/deployment checks; requires completed remote integrations.
 - [x] Reserve sole owner role for the supplied verified email.
 - [ ] Verify real owner workflow: owner must register and confirm the reserved email.
+
+## Requested redesign and open access
+- [x] Remove manual approval UI and backend gates while preserving authentication and isolation.
+- [x] Reinvent all existing pages and mobile styling.
+- [x] Verify existing Start/Stop controls, tests and authenticated workflows.

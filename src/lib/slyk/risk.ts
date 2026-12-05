@@ -1,7 +1,6 @@
-export type TradingGate = { approved: boolean; connected: boolean; authorized: boolean; active: boolean; emergencyStop: boolean; stale: boolean; mode: 'demo' | 'simulation' | 'live'; liveEnabled: boolean };
+export type TradingGate = { approved?: boolean; connected: boolean; authorized: boolean; active: boolean; emergencyStop: boolean; stale: boolean; mode: 'demo' | 'simulation' | 'live'; liveEnabled: boolean };
 export function tradingBlock(g: TradingGate): string | null {
   if (g.emergencyStop) return 'Emergency stop is active';
-  if (!g.approved) return 'Owner approval required';
   if (!g.connected || g.stale) return 'Fresh, verified MT5 connection required';
   if (!g.authorized) return 'Explicit trading authorization required';
   if (!g.active) return 'Bot is not active';

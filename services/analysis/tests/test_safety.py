@@ -20,8 +20,8 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(self.check(permission=replace(self.permission, emergency_stop=True)), "Emergency stop")
     def test_live_is_disabled_by_default(self):
         self.assertEqual(self.check(permission=replace(self.permission, mode="live")), "Trading mode not authorized")
-    def test_approval_required(self):
-        self.assertIsNotNone(self.check(permission=replace(self.permission, approved=False)))
+    def test_no_manual_approval_required(self):
+        self.assertIsNone(self.check(permission=replace(self.permission, approved=False)))
     def test_authorization_required(self):
         self.assertIsNotNone(self.check(permission=replace(self.permission, authorized=False)))
     def test_stale_data_rejected(self):

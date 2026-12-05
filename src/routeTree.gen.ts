@@ -20,7 +20,6 @@ import { Route as AuthenticatedConnectionRouteImport } from './routes/_authentic
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedOwnerRouteImport } from './routes/_authenticated/owner'
-import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
 import { Route as AuthenticatedPerformanceRouteImport } from './routes/_authenticated/performance'
 import { Route as AuthenticatedPositionsRouteImport } from './routes/_authenticated/positions'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
@@ -82,11 +81,6 @@ const AuthenticatedOwnerRoute = AuthenticatedOwnerRouteImport.update({
   path: '/owner',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedPendingRoute = AuthenticatedPendingRouteImport.update({
-  id: '/pending',
-  path: '/pending',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedPerformanceRoute =
   AuthenticatedPerformanceRouteImport.update({
     id: '/performance',
@@ -125,7 +119,6 @@ export interface FileRoutesByFullPath {
   '/history': typeof AuthenticatedHistoryRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/owner': typeof AuthenticatedOwnerRoute
-  '/pending': typeof AuthenticatedPendingRoute
   '/performance': typeof AuthenticatedPerformanceRoute
   '/positions': typeof AuthenticatedPositionsRoute
   '/profile': typeof AuthenticatedProfileRoute
@@ -143,7 +136,6 @@ export interface FileRoutesByTo {
   '/history': typeof AuthenticatedHistoryRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/owner': typeof AuthenticatedOwnerRoute
-  '/pending': typeof AuthenticatedPendingRoute
   '/performance': typeof AuthenticatedPerformanceRoute
   '/positions': typeof AuthenticatedPositionsRoute
   '/profile': typeof AuthenticatedProfileRoute
@@ -163,7 +155,6 @@ export interface FileRoutesById {
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/owner': typeof AuthenticatedOwnerRoute
-  '/_authenticated/pending': typeof AuthenticatedPendingRoute
   '/_authenticated/performance': typeof AuthenticatedPerformanceRoute
   '/_authenticated/positions': typeof AuthenticatedPositionsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
@@ -183,7 +174,6 @@ export interface FileRouteTypes {
     | '/history'
     | '/notifications'
     | '/owner'
-    | '/pending'
     | '/performance'
     | '/positions'
     | '/profile'
@@ -201,7 +191,6 @@ export interface FileRouteTypes {
     | '/history'
     | '/notifications'
     | '/owner'
-    | '/pending'
     | '/performance'
     | '/positions'
     | '/profile'
@@ -220,7 +209,6 @@ export interface FileRouteTypes {
     | '/_authenticated/history'
     | '/_authenticated/notifications'
     | '/_authenticated/owner'
-    | '/_authenticated/pending'
     | '/_authenticated/performance'
     | '/_authenticated/positions'
     | '/_authenticated/profile'
@@ -316,13 +304,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOwnerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/pending': {
-      id: '/_authenticated/pending'
-      path: '/pending'
-      fullPath: '/pending'
-      preLoaderRoute: typeof AuthenticatedPendingRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/performance': {
       id: '/_authenticated/performance'
       path: '/performance'
@@ -367,7 +348,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedOwnerRoute: typeof AuthenticatedOwnerRoute
-  AuthenticatedPendingRoute: typeof AuthenticatedPendingRoute
   AuthenticatedPerformanceRoute: typeof AuthenticatedPerformanceRoute
   AuthenticatedPositionsRoute: typeof AuthenticatedPositionsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
@@ -381,7 +361,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedOwnerRoute: AuthenticatedOwnerRoute,
-  AuthenticatedPendingRoute: AuthenticatedPendingRoute,
   AuthenticatedPerformanceRoute: AuthenticatedPerformanceRoute,
   AuthenticatedPositionsRoute: AuthenticatedPositionsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,

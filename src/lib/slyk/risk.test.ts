@@ -2,7 +2,7 @@ import { describe,it,expect } from 'vitest';
 import { tradingBlock, targetProfit, validateVolume, trailingIsMonotonic,isFresh,type TradingGate } from './risk';
 const valid:TradingGate={approved:true,connected:true,authorized:true,active:true,emergencyStop:false,stale:false,mode:'demo',liveEnabled:false};
 describe('mandatory trading gates',()=>{
- it('requires owner approval',()=>expect(tradingBlock({...valid,approved:false})).toBe('Owner approval required'));
+ it('allows demo access without manual approval',()=>expect(tradingBlock({...valid,approved:false})).toBeNull());
  it('requires verified connection',()=>expect(tradingBlock({...valid,connected:false})).toBe('Fresh, verified MT5 connection required'));
  it('requires explicit trading authorization',()=>expect(tradingBlock({...valid,authorized:false})).toBe('Explicit trading authorization required'));
  it('requires an active bot',()=>expect(tradingBlock({...valid,active:false})).toBe('Bot is not active'));
