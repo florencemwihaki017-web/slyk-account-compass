@@ -35,3 +35,4 @@ use the editor.
 - Use server functions with authenticated database clients for application queries and database RPCs for audited privileged state changes; ordinary reads never use the service-role client.
 - Keep remote Python risk/analysis contracts and MT5 observer source under services, separate from the web runtime; MT5 requires an independently hosted terminal and is not a web server capability.
 - Refuse execution until secure account provisioning and remote gateway confirmation exist; an observer or simulation is never a live execution adapter.
+- Full platform settings and strategy configurations are owner-only; user workspaces read four non-secret safety fields through an authenticated projection, and market observations are visible only through the user's own decision references, to prevent shared-data exposure.

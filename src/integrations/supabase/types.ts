@@ -851,6 +851,15 @@ export type Database = {
         Args: { _account_id: string; _authorized: boolean }
         Returns: undefined
       }
+      get_account_safety_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          emergency_stop: boolean
+          live_trading_enabled: boolean
+          max_lot: number
+          max_positions_per_symbol: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

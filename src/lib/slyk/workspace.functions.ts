@@ -15,7 +15,7 @@ export const getWorkspace = createServerFn({ method: 'POST' }).middleware([requi
     s.from('profit_targets').select('*').eq('user_id', uid).order('created_at'),
     s.from('notifications').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(100),
     s.from('ai_decisions').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(30),
-    s.from('platform_settings').select('*').single(),
+    s.rpc('get_account_safety_settings').single(),
     s.from('notification_preferences').select('*').eq('user_id', uid).single(),
   ]);
   for (const result of results) if (result.error) throw new Error('Unable to load your workspace. Please try again.');

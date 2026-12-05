@@ -1,5 +1,7 @@
 # SLYK delivery roadmap
 
+- [x] Selected security fixes: owner-only settings and strategies, decision-owned market observations; authenticated access tests passed and all three findings resolved.
+
 - [x] Phase 1 foundation: responsive website, authentication, account workspace and protected owner area.
 - [x] Phase 2 foundation: isolated database, approval actions, saved account settings, monetary targets and in-app notifications.
 - [ ] Phase 2 remaining: target detection, fanout, preference controls and percentage targets; blocked for live verification by absent MT5 data integration.
