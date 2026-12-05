@@ -1,9 +1,13 @@
 # SLYK delivery roadmap
 
-- [ ] Phase 1: responsive website, authentication, account workspace and owner area.
-- [ ] Phase 2: isolated database, approval actions, account settings, targets and in-app notifications.
-- [ ] Phase 3: validated decision contracts, deterministic risk module and simulated adapter tests; genuine model inference awaits configuration.
+- [x] Phase 1 foundation: responsive website, authentication, account workspace and protected owner area.
+- [x] Phase 2 foundation: isolated database, approval actions, saved account settings, monetary targets and in-app notifications.
+- [ ] Phase 2 remaining: target detection, fanout, preference controls and percentage targets; blocked for live verification by absent MT5 data integration.
+- [x] Phase 3 foundation: validated decision contracts, deterministic risk module and simulated adapter tests.
+- [ ] Phase 3 remaining: genuine model inference and deployed orchestration; requires verified market feed and remote service configuration.
 - [ ] Phase 4: secure MT5 gateway and MQL5 execution; blocked until remote terminal and secure credential provisioning are available.
 - [ ] Phase 5: real MT5 demo execution and trailing-stop confirmation; blocked by demo terminal access.
-- [ ] Phase 6: deployment documentation and automated safety checks; full security review remains incomplete until integration testing.
-- [ ] Assign sole owner: waiting for owner's email.
+- [x] Phase 6 foundation: deployment/status documentation and 30 automated routing/risk tests.
+- [ ] Phase 6 remaining: full security review, RLS penetration tests and failure/deployment checks; requires completed remote integrations.
+- [x] Reserve sole owner role for the supplied verified email.
+- [ ] Verify real owner workflow: owner must register and confirm the reserved email.

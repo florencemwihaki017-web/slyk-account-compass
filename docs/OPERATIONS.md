@@ -9,7 +9,7 @@
 - Deterministic TypeScript/Python safety checks, validated BUY/SELL/WAIT contracts and explicitly simulated Python adapter.
 
 ## Verified this delivery
-17 frontend routing/risk tests pass. A temporary authenticated test user saved a profile, requested access, saved masked account details and persisted a $25 realized-profit target with a $10 daily loss limit through reload. Its start button stayed disabled and owner access was denied. No real user records were used for that test.
+17 frontend routing/risk tests and 13 Python safety tests pass. Desktop and phone layouts were checked with no horizontal overflow. A temporary authenticated test user saved a profile, requested access, saved masked account details and persisted a $25 realized-profit target with a $10 daily loss limit through reload. Its start button stayed disabled and owner access was denied. No real user records were used for that test.
 
 ## Incomplete / not ready
 - Full execution gateway, durable command dispatch, rate-limited machine credentials, encrypted broker provisioning and remote MT5 terminal management are not implemented.
