@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep content pages in TanStack routes and private workspace pages under the client-only authenticated layout; server authentication plus RLS independently protects each data action.
+- Reserve privileged identity in a locked database table and assign the sole owner only on verified email; user-editable profiles must never confer roles.
+- Use server functions with authenticated database clients for application queries and database RPCs for audited privileged state changes; ordinary reads never use the service-role client.
+- Keep remote Python risk/analysis contracts and MT5 observer source under services, separate from the web runtime; MT5 requires an independently hosted terminal and is not a web server capability.
+- Refuse execution until secure account provisioning and remote gateway confirmation exist; an observer or simulation is never a live execution adapter.
