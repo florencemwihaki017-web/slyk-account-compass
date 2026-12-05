@@ -18,3 +18,9 @@
 - [x] Remove manual approval UI and backend gates while preserving authentication and isolation.
 - [x] Reinvent all existing pages and mobile styling.
 - [x] Verify existing Start/Stop controls, tests and authenticated workflows.
+
+## Real MT5 integration request
+- [ ] Select and configure remote MT5 hosting; blocked on whether an existing Windows VPS or hosted MT5 service is available.
+- [ ] Implement encrypted per-user MT5 login, connect/disconnect/reconnect and confirmed account synchronization against the selected service.
+- [ ] Implement broker-confirmed order placement, modification, closing and duplicate prevention while preserving Start/Stop and account isolation.
+- [ ] Verify a complete actual MT5 demo trade lifecycle; blocked on remote infrastructure and securely supplied demo credentials.
