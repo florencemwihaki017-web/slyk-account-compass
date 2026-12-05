@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as Mt5SetupRouteImport } from './routes/mt5-setup'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as WelcomeRouteImport } from './routes/welcome'
@@ -25,6 +26,9 @@ import { Route as AuthenticatedPositionsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedTargetsRouteImport } from './routes/_authenticated/targets'
+import { Route as ApiPublicMt5EaRouteImport } from './routes/api/public/mt5/ea'
+import { Route as ApiPublicMt5ExchangeRouteImport } from './routes/api/public/mt5/exchange'
+import { Route as ApiPublicMt5PermitRouteImport } from './routes/api/public/mt5/permit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +42,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Mt5SetupRoute = Mt5SetupRouteImport.update({
+  id: '/mt5-setup',
+  path: '/mt5-setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -107,10 +116,26 @@ const AuthenticatedTargetsRoute = AuthenticatedTargetsRouteImport.update({
   path: '/targets',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicMt5EaRoute = ApiPublicMt5EaRouteImport.update({
+  id: '/api/public/mt5/ea',
+  path: '/api/public/mt5/ea',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMt5ExchangeRoute = ApiPublicMt5ExchangeRouteImport.update({
+  id: '/api/public/mt5/exchange',
+  path: '/api/public/mt5/exchange',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMt5PermitRoute = ApiPublicMt5PermitRouteImport.update({
+  id: '/api/public/mt5/permit',
+  path: '/api/public/mt5/permit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/mt5-setup': typeof Mt5SetupRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/welcome': typeof WelcomeRoute
@@ -124,10 +149,14 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/targets': typeof AuthenticatedTargetsRoute
+  '/api/public/mt5/ea': typeof ApiPublicMt5EaRoute
+  '/api/public/mt5/exchange': typeof ApiPublicMt5ExchangeRoute
+  '/api/public/mt5/permit': typeof ApiPublicMt5PermitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/mt5-setup': typeof Mt5SetupRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/welcome': typeof WelcomeRoute
@@ -141,12 +170,16 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/targets': typeof AuthenticatedTargetsRoute
+  '/api/public/mt5/ea': typeof ApiPublicMt5EaRoute
+  '/api/public/mt5/exchange': typeof ApiPublicMt5ExchangeRoute
+  '/api/public/mt5/permit': typeof ApiPublicMt5PermitRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/mt5-setup': typeof Mt5SetupRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/welcome': typeof WelcomeRoute
@@ -160,12 +193,16 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/targets': typeof AuthenticatedTargetsRoute
+  '/api/public/mt5/ea': typeof ApiPublicMt5EaRoute
+  '/api/public/mt5/exchange': typeof ApiPublicMt5ExchangeRoute
+  '/api/public/mt5/permit': typeof ApiPublicMt5PermitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/mt5-setup'
     | '/register'
     | '/reset-password'
     | '/welcome'
@@ -179,10 +216,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/targets'
+    | '/api/public/mt5/ea'
+    | '/api/public/mt5/exchange'
+    | '/api/public/mt5/permit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/mt5-setup'
     | '/register'
     | '/reset-password'
     | '/welcome'
@@ -196,11 +237,15 @@ export interface FileRouteTypes {
     | '/profile'
     | '/settings'
     | '/targets'
+    | '/api/public/mt5/ea'
+    | '/api/public/mt5/exchange'
+    | '/api/public/mt5/permit'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/mt5-setup'
     | '/register'
     | '/reset-password'
     | '/welcome'
@@ -214,15 +259,22 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/settings'
     | '/_authenticated/targets'
+    | '/api/public/mt5/ea'
+    | '/api/public/mt5/exchange'
+    | '/api/public/mt5/permit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  Mt5SetupRoute: typeof Mt5SetupRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   WelcomeRoute: typeof WelcomeRoute
+  ApiPublicMt5EaRoute: typeof ApiPublicMt5EaRoute
+  ApiPublicMt5ExchangeRoute: typeof ApiPublicMt5ExchangeRoute
+  ApiPublicMt5PermitRoute: typeof ApiPublicMt5PermitRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -246,6 +298,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mt5-setup': {
+      id: '/mt5-setup'
+      path: '/mt5-setup'
+      fullPath: '/mt5-setup'
+      preLoaderRoute: typeof Mt5SetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -339,6 +398,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTargetsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/mt5/ea': {
+      id: '/api/public/mt5/ea'
+      path: '/api/public/mt5/ea'
+      fullPath: '/api/public/mt5/ea'
+      preLoaderRoute: typeof ApiPublicMt5EaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mt5/exchange': {
+      id: '/api/public/mt5/exchange'
+      path: '/api/public/mt5/exchange'
+      fullPath: '/api/public/mt5/exchange'
+      preLoaderRoute: typeof ApiPublicMt5ExchangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mt5/permit': {
+      id: '/api/public/mt5/permit'
+      path: '/api/public/mt5/permit'
+      fullPath: '/api/public/mt5/permit'
+      preLoaderRoute: typeof ApiPublicMt5PermitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -375,9 +455,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  Mt5SetupRoute: Mt5SetupRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   WelcomeRoute: WelcomeRoute,
+  ApiPublicMt5EaRoute: ApiPublicMt5EaRoute,
+  ApiPublicMt5ExchangeRoute: ApiPublicMt5ExchangeRoute,
+  ApiPublicMt5PermitRoute: ApiPublicMt5PermitRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

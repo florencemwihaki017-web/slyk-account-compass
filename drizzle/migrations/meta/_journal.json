@@ -29,6 +29,27 @@
       "when": 1796434837962,
       "tag": "0003_retire_manual_access_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796436300205,
+      "tag": "0004_mt5_terminal_bridge",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796436350567,
+      "tag": "0005_mt5_execution_permit",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796436645365,
+      "tag": "0006_restrict_mt5_terminal_column_access",
+      "breakpoints": true
     }
   ]
 }

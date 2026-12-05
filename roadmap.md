@@ -7,7 +7,7 @@
 - [ ] Phase 2 remaining: target detection, fanout, preference controls and percentage targets; blocked for live verification by absent MT5 data integration.
 - [x] Phase 3 foundation: validated decision contracts, deterministic risk module and simulated adapter tests.
 - [ ] Phase 3 remaining: genuine model inference and deployed orchestration; requires verified market feed and remote service configuration.
-- [ ] Phase 4: secure MT5 gateway and MQL5 execution; blocked until remote terminal and secure credential provisioning are available.
+- [ ] Phase 4: secure MT5 gateway and MQL5 execution; blocked until the user-installed EA is compiled and demo-verified.
 - [ ] Phase 5: real MT5 demo execution and trailing-stop confirmation; blocked by demo terminal access.
 - [x] Phase 6 foundation: deployment/status documentation and 30 automated routing/risk tests.
 - [ ] Phase 6 remaining: full security review, RLS penetration tests and failure/deployment checks; requires completed remote integrations.
@@ -19,9 +19,10 @@
 - [x] Reinvent all existing pages and mobile styling.
 - [x] Verify existing Start/Stop controls, tests and authenticated workflows.
 
-## Real MT5 integration request
-- [x] Select remote MT5 hosting: MetaApi approved by the user.
-- [ ] Connect MetaApi securely; blocked on provider account and access token.
-- [ ] Implement encrypted per-user MT5 login, connect/disconnect/reconnect and confirmed account synchronization against the selected service.
-- [ ] Implement broker-confirmed order placement, modification, closing and duplicate prevention while preserving Start/Stop and account isolation.
-- [ ] Verify a complete actual MT5 demo trade lifecycle; blocked on remote infrastructure and securely supplied demo credentials.
+## MT5-only EA integration request
+- [x] Replace the MetaApi plan with a user-installed MQL5 EA and authenticated account-isolated communication.
+- [x] Add secure terminal pairing, disconnect/reconnect, heartbeat and actual MT5 account/position/history synchronization.
+- [x] Implement guarded delivery/permit and confirmation contracts plus EA source intent journaling; preserve Stop without closing positions.
+- [ ] Implement validated AI command enqueueing, complete history/reconciliation and automated trailing; blocked on genuine market/AI integration and real-terminal verification.
+- [x] Deliver EA source and installation/operating-cost instructions.
+- [ ] Compile and verify the full broker-confirmed demo lifecycle; blocked on an installed MT5 terminal and demo account.

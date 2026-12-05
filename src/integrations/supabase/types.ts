@@ -228,6 +228,8 @@ export type Database = {
         Row: {
           command: NonNullable<Json>
           created_at: string
+          dispatched_at: string | null
+          expires_at: string | null
           id: string
           idempotency_key: string
           mode: Database["public"]["Enums"]["trade_mode"]
@@ -239,6 +241,8 @@ export type Database = {
         Insert: {
           command: NonNullable<Json>
           created_at?: string
+          dispatched_at?: string | null
+          expires_at?: string | null
           id?: string
           idempotency_key: string
           mode: Database["public"]["Enums"]["trade_mode"]
@@ -249,6 +253,8 @@ export type Database = {
         Update: {
           command?: NonNullable<Json>
           created_at?: string
+          dispatched_at?: string | null
+          expires_at?: string | null
           id?: string
           idempotency_key?: string
           mode?: Database["public"]["Enums"]["trade_mode"]
@@ -329,6 +335,117 @@ export type Database = {
           timeframe?: string
         }
         Relationships: []
+      }
+      mt5_deals: {
+        Row: {
+          account_id: string
+          commission: number
+          entry_kind: string
+          executed_at: string
+          position_ticket: string
+          price: number
+          profit: number
+          side: string
+          swap: number
+          symbol: string
+          ticket: string
+          user_id: string
+          volume: number
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          commission: number
+          entry_kind: string
+          executed_at: string
+          position_ticket: string
+          price: number
+          profit: number
+          side: string
+          swap: number
+          symbol: string
+          ticket: string
+          user_id: string
+          volume: number
+        }
+        Update: {
+          account_id?: string
+          commission?: number
+          entry_kind?: string
+          executed_at?: string
+          position_ticket?: string
+          price?: number
+          profit?: number
+          side?: string
+          swap?: number
+          symbol?: string
+          ticket?: string
+          user_id?: string
+          volume?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mt5_deals_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mt5_terminals: {
+        Row: {
+          account_id: string
+          execution_verified: boolean
+          key_hash: string
+          last_error: string | null
+          last_seen_at: string | null
+          last_sequence: number
+          login_hash: string
+          observed_bot_status: string
+          paired_at: string
+          revoked: boolean
+          terminal_ready: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          execution_verified?: boolean
+          key_hash: string
+          last_error?: string | null
+          last_seen_at?: string | null
+          last_sequence?: number
+          login_hash: string
+          observed_bot_status?: string
+          paired_at?: string
+          revoked?: boolean
+          terminal_ready?: boolean
+          user_id: string
+        }
+        Update: {
+          account_id?: string
+          execution_verified?: boolean
+          key_hash?: string
+          last_error?: string | null
+          last_seen_at?: string | null
+          last_sequence?: number
+          login_hash?: string
+          observed_bot_status?: string
+          paired_at?: string
+          revoked?: boolean
+          terminal_ready?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mt5_terminals_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       notification_preferences: {
         Row: {
@@ -851,6 +968,10 @@ export type Database = {
         Args: { _account_id: string; _authorized: boolean }
         Returns: undefined
       }
+      disconnect_mt5_terminal: {
+        Args: { _account_id: string }
+        Returns: undefined
+      }
       get_account_safety_settings: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -867,6 +988,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      mt5_exchange: {
+        Args: { _key_hash: string; _payload: Json }
+        Returns: Json
+      }
+      mt5_execution_permit: {
+        Args: { _command_id: string; _key_hash: string }
+        Returns: boolean
+      }
       owner_emergency_stop: { Args: { _enabled: boolean }; Returns: undefined }
       owner_set_approval: {
         Args: {
@@ -874,6 +1003,10 @@ export type Database = {
           _status: Database["public"]["Enums"]["approval_status"]
           _user_id: string
         }
+        Returns: undefined
+      }
+      pair_mt5_terminal: {
+        Args: { _account_id: string; _key_hash: string; _login_hash: string }
         Returns: undefined
       }
       request_access: { Args: Record<PropertyKey, never>; Returns: undefined }
